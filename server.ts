@@ -5,6 +5,10 @@ import { rateLimit } from "express-rate-limit";
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
 import type { IdentifyResponse, SpecsResponse, Source } from "./types";
 
+// Browser-tab icon, inlined for the login page (same as index.html).
+const APP_ICON =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Crect x='14' y='15' width='36' height='25' rx='3' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M7 49h50' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 28h8m5 0h7' fill='none' stroke='%237DD3FC' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+
 const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const MAX_QUERY_LENGTH = 100;
 const RATE_LIMIT_PER_MINUTE = Number(process.env.RATE_LIMIT_PER_MINUTE) || 30;
@@ -194,7 +198,7 @@ async function startServer() {
   if (APP_PASSWORD) {
     // In-page login form + session cookie for the whole app (page + API), so the paid API key
     // can't be used by others. Failed logins are limited per IP inside installLogin.
-    installLogin(app, { appName: "مستكشف مواصفات اللابتوب", username: APP_USERNAME, password: APP_PASSWORD, accent: "#2563eb" });
+    installLogin(app, { appName: "مستكشف مواصفات اللابتوب", username: APP_USERNAME, password: APP_PASSWORD, accent: "#2563eb", icon: APP_ICON });
   } else if (IS_PRODUCTION) {
     console.error("APP_PASSWORD is required in production. Refusing to start without password protection.");
     process.exit(1);
